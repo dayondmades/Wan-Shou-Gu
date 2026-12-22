@@ -268,7 +268,7 @@ function SettingsModal() {
         </div>
 
         <p className="privacy-note">
-          No accounts or tracking — all saves are stored locally on your device.
+          No accounts — anonymous play stats only; saves are stored locally on your device.
         </p>
 
         <div className="modal-actions">
@@ -312,7 +312,7 @@ function CreditsModal() {
           <br />
           <br />
           <span className="privacy-note">
-            Privacy: No accounts, no login, and no cloud tracking. All progress is saved locally in your browser.
+            Privacy: No accounts or login. Anonymous gameplay analytics only; all progress is saved locally in your browser.
           </span>
         </p>
         <div className="modal-actions">
@@ -607,16 +607,16 @@ export function Hud() {
               <button
                 className="title-primary-btn battle-hero-btn"
                 onMouseEnter={() => audioManager.playSfx('ui_hover', 0.35, 0.02)}
-                onClick={openBrLobby}
+                onClick={openCampaignMap}
               >
-                Battle Royale
+                Campaign
               </button>
               <button
                 className="title-primary-btn campaign-hero-btn"
                 onMouseEnter={() => audioManager.playSfx('ui_hover', 0.35, 0.02)}
-                onClick={openCampaignMap}
+                onClick={openBrLobby}
               >
-                Campaign
+                Battle Royale
               </button>
             </div>
 

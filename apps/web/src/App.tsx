@@ -12,6 +12,7 @@ import { useCampaignStore } from './campaign/campaignStore';
 import { useStoryStore } from './story/flags';
 import { useGameStore } from './store';
 import { ALLOW_DEBUG_MODE } from './config/release';
+import { initAnalytics } from './analytics/analytics';
 import { Hud } from './ui/Hud';
 
 // Lazy-load heavy 3D mode bundles so initial Title load stays lightweight (< 25 MB)
@@ -132,6 +133,10 @@ export function App() {
   const campaignActive = campaignPhase !== 'none';
   const brSelect = brPhase === 'select';
   const useBrWorld = brActive || campaignActive;
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
 
   // Prevent all pinch-zoom, Safari gesture zoom, and double-tap zoom on mobile
   useEffect(() => {

@@ -20,6 +20,7 @@ import {
 import { getCharacterDef, isCharacterUnlocked, type CharacterId } from './characters';
 import { BR_ARENA_RADIUS, generateInitialLoot, SPAWN_SHRINES } from './brMap';
 import { SAVE_SCHEMA_VERSION } from '../config/release';
+import { trackEvent } from '../analytics/analytics';
 
 const PROFILE_KEY = 'wsg_br_profile_v1';
 
@@ -248,6 +249,13 @@ export const useBrStore = create<BrState>((set, get) => {
       trophyScarfUnlocked: s.profile.trophyScarfUnlocked || won,
     };
     saveProfile(nextProfile);
+    trackEvent('br_match_end', {
+      placement,
+      kills: s.kills,
+      character: s.profile.selectedCharacterId,
+      difficulty: s.profile.difficulty,
+      duration_sec: Math.round(s.matchElapsedSec),
+    });
     if (won) {
       // Ensure all background music is silent before playing the victory stinger so it never collides!
       void audioManager.setMusicState('none', 0.15);
@@ -412,6 +420,10 @@ export const useBrStore = create<BrState>((set, get) => {
       const nextCz = finaleAtSpring ? 84 + (Math.random() - 0.5) * 16 : (Math.random() - 0.5) * 18;
 
       const charDef = getCharacterDef(get().profile.selectedCharacterId);
+      trackEvent('br_match_start', {
+        character: charDef.id,
+        difficulty: get().profile.difficulty,
+      });
       set({
         phase: 'countdown',
         rosterNames: [name, ...BOT_NAMES],

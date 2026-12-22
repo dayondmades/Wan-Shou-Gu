@@ -11,6 +11,7 @@ import type {
 import { audioManager } from '../audio/AudioManager';
 import { getCharacterDef, type CharacterId } from '../br/characters';
 import { ALLOW_DEBUG_MODE, CHAPTER_2_LOCKED, SAVE_SCHEMA_VERSION } from '../config/release';
+import { trackEvent } from '../analytics/analytics';
 
 const STORAGE_KEY = 'wan_shou_gu_campaign_v1';
 
@@ -413,6 +414,10 @@ export const useCampaignStore = create<CampaignState>((set, get) => ({
     if (!mission || !mission.playable) return;
     if (CHAPTER_2_LOCKED && mission.chapter >= 2) return;
     const charDef = getCharacterDef(get().save.selectedFighterId);
+    trackEvent('campaign_mission_start', {
+      mission_id: id,
+      fighter: charDef.id,
+    });
     const maxHp = Math.round(charDef.mods.maxHp);
     audioManager.unlock();
     audioManager.playSfx('ui_click', 0.85);
@@ -804,6 +809,13 @@ export const useCampaignStore = create<CampaignState>((set, get) => ({
     const bonus1Met = evalBonus(mission.bonusGoals[0]);
     const bonus2Met = evalBonus(mission.bonusGoals[1]);
     const stars = victory ? 1 + (bonus1Met ? 1 : 0) + (bonus2Met ? 1 : 0) : 0;
+    trackEvent('campaign_mission_complete', {
+      mission_id: mission.id,
+      victory,
+      stars,
+      fighter: s.save.selectedFighterId,
+      duration_sec: Math.round(s.elapsedSec),
+    });
 
     let nextSave = s.save;
     if (victory) {
