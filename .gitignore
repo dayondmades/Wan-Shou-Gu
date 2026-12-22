@@ -1,0 +1,22 @@
+# Dependencies & Build Outputs
+node_modules/
+apps/web/dist/
+dist/
+*.local
+
+# Firebase & Local Cache
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Temp, Trash & Review Renders
+_to_delete/
+reviews/
+*.blend1
+*.tmp
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,292 @@
+{
+  "chapter": 2,
+  "name": "CHAPTER II: THE RUG PULLS",
+  "subtitle": "Rugo shuts the dam, sends the Iron Monks, and unleashes the Auditor.",
+  "missions": [
+    {
+      "id": "m5",
+      "code": "M5",
+      "chapter": 2,
+      "title": "THE FLOODGATE",
+      "zone": "waterfall",
+      "zoneLabel": "Waterfall Cliffs",
+      "mapPos": { "x": 20, "y": 28 },
+      "playable": true,
+      "requiresMissionId": "m4",
+      "objectiveType": "timed_climb",
+      "objectiveLabel": "Climb the Waterfall Cliffs and open 3 Floodgates in time",
+      "storyOneLiner": "Rugo shut the waterfall dam to starve the mill. Race up the cliff switchbacks past Jade Wolves and open all 3 floodgates.",
+      "spawn": { "x": -56, "z": -38, "yaw": -2.4 },
+      "zoneCircle": { "x": -84, "z": -70, "radius": 62 },
+      "timeLimitSec": 240,
+      "sections": [
+        {
+          "id": "m5_s1",
+          "title": "Section 1 · Plunge Pool Approach",
+          "objectiveLabel": "Open Floodgate 1 at the lower rocks",
+          "checkpoint": { "x": -56, "z": -38, "yaw": -2.4 },
+          "triggerRadius": 10
+        },
+        {
+          "id": "m5_s2",
+          "title": "Section 2 · Cliff Switchbacks",
+          "objectiveLabel": "Fight past Jade Wolves to Floodgate 2",
+          "checkpoint": { "x": -78, "z": -64, "yaw": -2.3 },
+          "triggerRadius": 14
+        },
+        {
+          "id": "m5_s3",
+          "title": "Section 3 · The Dam Crest",
+          "objectiveLabel": "Reach the plateau and open the Main Floodgate",
+          "checkpoint": { "x": -96, "z": -84, "yaw": -2.4 },
+          "triggerRadius": 14
+        }
+      ],
+      "collectibles": [
+        { "id": "gate_1", "label": "Lower Sluice Gate", "secretLine": "Floodgate 1/3 OPEN! Water surges down the lower rocks.", "x": -68, "z": -52 },
+        { "id": "gate_2", "label": "Mid-Cliff Valve", "secretLine": "Floodgate 2/3 OPEN! Jade Wolves howl from the ridge above!", "x": -86, "z": -74 },
+        { "id": "gate_3", "label": "Main Dam Floodgate", "secretLine": "Floodgate 3/3 OPEN! The waterfall roars back to life!", "x": -104, "z": -92 }
+      ],
+      "enemies": [
+        { "id": "m5_w1", "name": "Jade Wolf Scout", "kind": "jade_wolf", "tier": "grunt", "x": -74, "z": -56, "hp": 72, "sectionIndex": 0, "patrolRadius": 4.5 },
+        { "id": "m5_w2", "name": "Jade Wolf Hunter", "kind": "jade_wolf", "tier": "veteran", "x": -80, "z": -64, "hp": 84, "sectionIndex": 1, "patrolRadius": 5.0 },
+        { "id": "m5_w3", "name": "Jade Wolf Flanker", "kind": "jade_wolf", "tier": "veteran", "x": -88, "z": -70, "hp": 84, "sectionIndex": 1, "patrolRadius": 6.0 },
+        { "id": "m5_w4", "name": "Pack Alpha", "kind": "jade_wolf", "tier": "elite", "x": -99, "z": -86, "hp": 108, "sectionIndex": 2, "patrolRadius": 5.5 },
+        { "id": "m5_w5", "name": "Cliff Wolf", "kind": "jade_wolf", "tier": "veteran", "x": -105, "z": -88, "hp": 86, "sectionIndex": 2, "patrolRadius": 5.5 }
+      ],
+      "bonusGoals": [
+        { "id": "m5_b1", "text": "Open all 3 gates in under 3 minutes", "kind": "time_under", "target": 180 },
+        { "id": "m5_b2", "text": "Take less than 45 damage", "kind": "damage_under", "target": 45 }
+      ],
+      "twist": {
+        "trigger": "gate_2",
+        "speaker": "PACK ALPHA",
+        "event": "A chilling howl echoes down the gorge — Rugo paid the Jade Wolf Clan in mill grain to hold the dam!"
+      },
+      "introLines": [
+        { "speaker": "NARRATOR", "text": "The waterfall has run dry. Rugo's locks choke the mill downstream." },
+        { "speaker": "NARRATOR", "text": "Race up the cliff switchbacks, fend off the Jade Wolf pack, and spin open all 3 floodgates before time runs out." }
+      ],
+      "outroLines": [
+        { "speaker": "NARRATOR", "text": "White water crashes back into the gorge. Below, smoke rises from the Mill Ruins — Rugo's Monks have arrived." }
+      ],
+      "fighterLines": {
+        "pepe": { "intro": "Wolves hunt in packs. Break their line and hit the valves." },
+        "bonk": { "intro": "Shutting off the water? Time to knock those gates wide open." },
+        "pengu": { "intro": "Frozen spray on the rocks — I climb fastest when the stone is slick." }
+      },
+      "rewards": {
+        "title": "Dam Breaker",
+        "summary": "Unlocks M6: The Last Batch · Title: Dam Breaker"
+      }
+    },
+    {
+      "id": "m6",
+      "code": "M6",
+      "chapter": 2,
+      "title": "THE LAST BATCH",
+      "zone": "mill",
+      "zoneLabel": "Mill Ruins",
+      "mapPos": { "x": 84, "y": 34 },
+      "playable": true,
+      "requiresMissionId": "m5",
+      "objectiveType": "defend",
+      "objectiveLabel": "Defend the Mill Ruins through 3 waves until dawn",
+      "storyOneLiner": "Hold the mill wheel against Jade Wolves and Paper Hands — until the armoured Iron Monks of the Long Bean march in.",
+      "spawn": { "x": 88, "z": -4, "yaw": 1.4 },
+      "zoneCircle": { "x": 96, "z": -8, "radius": 42 },
+      "sections": [
+        {
+          "id": "m6_s1",
+          "title": "Wave 1 · The Mill Yard",
+          "objectiveLabel": "Repel the Jade Wolf raiders",
+          "checkpoint": { "x": 88, "z": -4, "yaw": 1.4 },
+          "triggerRadius": 8
+        },
+        {
+          "id": "m6_s2",
+          "title": "Wave 2 · Iron Monks Arrive",
+          "objectiveLabel": "Defeat the armoured Iron Monks (watch PURPLE slams)",
+          "checkpoint": { "x": 96, "z": -8, "yaw": 0 },
+          "triggerRadius": 10
+        }
+      ],
+      "enemies": [
+        { "id": "m6_e1", "name": "Mill Wolf", "kind": "jade_wolf", "tier": "grunt", "x": 104, "z": -12, "hp": 74, "wave": 1 },
+        { "id": "m6_e2", "name": "Mill Wolf", "kind": "jade_wolf", "tier": "veteran", "x": 102, "z": 2, "hp": 84, "wave": 1 },
+        { "id": "m6_e3", "name": "Paper Arsonist", "kind": "paper_thrower", "tier": "grunt", "x": 94, "z": -22, "hp": 62, "wave": 1 },
+        { "id": "m6_e4", "name": "Iron Monk", "kind": "iron_monk", "tier": "elite", "x": 108, "z": -8, "hp": 130, "wave": 2 },
+        { "id": "m6_e5", "name": "Iron Monk", "kind": "iron_monk", "tier": "elite", "x": 96, "z": 10, "hp": 130, "wave": 2 }
+      ],
+      "bonusGoals": [
+        { "id": "m6_b1", "text": "Hold the mill in under 4 minutes", "kind": "time_under", "target": 240 },
+        { "id": "m6_b2", "text": "Take less than 50 damage", "kind": "damage_under", "target": 50 }
+      ],
+      "twist": {
+        "trigger": "half_enemies",
+        "speaker": "IRON MONK",
+        "event": "Heavy bronze footsteps shake the grain floor — the Iron Monks of the Long Bean refuse to leave!"
+      },
+      "choice": {
+        "trigger": "on_complete",
+        "speaker": "WOUNDED IRON MONK",
+        "text": "His iron staff lies broken in the chaff. 'Rugo holds our monastery's deed. Finish me, or let me walk back to the pass.'",
+        "options": [
+          {
+            "id": "spare_monk",
+            "label": "Spare the Iron Monk",
+            "subtext": "Mercy +1 · He vows to return the favour",
+            "setFlag": "mercy",
+            "delta": 1,
+            "outroOverride": "IRON MONK: 'You stayed your hand when Rugo would not. When you face the Abbot at the High Pass, remember my bell.'"
+          },
+          {
+            "id": "banish_monk",
+            "label": "Strip his seal and drive him out",
+            "subtext": "Honor +1 · Send a warning to Rugo",
+            "setFlag": "honor",
+            "delta": 1,
+            "outroOverride": "IRON MONK: 'Tell the High Pass what stands at the mill. The Abbot will not grant you the same mercy.'"
+          }
+        ]
+      },
+      "introLines": [
+        { "speaker": "NARRATOR", "text": "The mill wheel turns again, but dawn is hours away and Rugo's collectors want the last batch." },
+        { "speaker": "NARRATOR", "text": "Hold the Mill Ruins. When the Iron Monks arrive, watch their PURPLE unblockable slams." }
+      ],
+      "outroLines": [
+        { "speaker": "NARRATOR", "text": "Dawn breaks over the mill wheel. Ahead lies The Bridge — and the faceless Auditor." }
+      ],
+      "rewards": {
+        "title": "Mill Keeper",
+        "summary": "Unlocks M7: Double Agent · Title: Mill Keeper"
+      }
+    },
+    {
+      "id": "m7",
+      "code": "M7",
+      "chapter": 2,
+      "title": "DOUBLE AGENT",
+      "zone": "bridge",
+      "zoneLabel": "The Bridge",
+      "mapPos": { "x": 64, "y": 60 },
+      "playable": true,
+      "requiresMissionId": "m6",
+      "objectiveType": "escort",
+      "objectiveLabel": "Escort Mr. Soggy across The Bridge without killing guards",
+      "storyOneLiner": "Lead Soggy from the Mill bank across The Bridge while evading the unkillable Auditor. Every kill raises the Hunger Meter.",
+      "spawn": { "x": 76, "z": -6, "yaw": -1.5708 },
+      "zoneCircle": { "x": 46, "z": -6, "radius": 44 },
+      "escortGoal": { "x": 18, "z": -6, "label": "Village Safe Gate" },
+      "sections": [
+        {
+          "id": "m7_s1",
+          "title": "Section 1 · East Bridge Bank",
+          "objectiveLabel": "Slip past the bridge guards without killing them",
+          "checkpoint": { "x": 76, "z": -6, "yaw": -1.5708 },
+          "triggerRadius": 8
+        },
+        {
+          "id": "m7_s2",
+          "title": "Section 2 · The Auditor's Span",
+          "objectiveLabel": "Evade the unkillable Auditor and reach the West Gate",
+          "checkpoint": { "x": 54, "z": -6, "yaw": -1.5708 },
+          "triggerRadius": 10
+        }
+      ],
+      "enemies": [
+        { "id": "m7_g1", "name": "Bridge Guard", "kind": "paper_slasher", "tier": "grunt", "x": 64, "z": -10, "hp": 65, "sectionIndex": 0, "patrolRadius": 4.5 },
+        { "id": "m7_g2", "name": "Bridge Guard", "kind": "paper_slasher", "tier": "grunt", "x": 58, "z": -2, "hp": 65, "sectionIndex": 0, "patrolRadius": 4.5 },
+        { "id": "m7_aud", "name": "The Auditor", "kind": "auditor", "tier": "boss", "x": 44, "z": -6, "hp": 9999, "sectionIndex": 1, "patrolRadius": 7.5 },
+        { "id": "m7_g3", "name": "West Patrol", "kind": "jade_wolf", "tier": "veteran", "x": 30, "z": -9, "hp": 78, "sectionIndex": 1, "patrolRadius": 5.0 }
+      ],
+      "bonusGoals": [
+        { "id": "m7_b1", "text": "No-Kill Run (0 enemies defeated)", "kind": "no_kill", "target": 0 },
+        { "id": "m7_b2", "text": "Cross the bridge in under 3 minutes", "kind": "time_under", "target": 180 }
+      ],
+      "twist": {
+        "trigger": "escort_mid",
+        "speaker": "THE AUDITOR",
+        "event": "A faceless silhouette steps onto the bridge planks: 'ACCOUNT REVIEW IN PROGRESS. VIOLENCE WILL BE BILLED.'"
+      },
+      "introLines": [
+        { "speaker": "MR. SOGGY", "text": "Don't look at me like that! I know the secret trail to the High Pass — just get me past the Auditor!" },
+        { "speaker": "NARRATOR", "text": "The Auditor cannot be killed. Duck past his crimson audit zone; every kill raises his Hunger Meter." }
+      ],
+      "outroLines": [
+        { "speaker": "MR. SOGGY", "text": "Made it! And because you kept your word at the Spring... take this key to the High Pass. No double-cross today." }
+      ],
+      "rewards": {
+        "title": "Ghost Ledger",
+        "summary": "Unlocks M8: Boss The Iron Abbot · Title: Ghost Ledger"
+      }
+    },
+    {
+      "id": "m8",
+      "code": "M8",
+      "chapter": 2,
+      "title": "THE IRON ABBOT",
+      "zone": "highpass",
+      "zoneLabel": "High Pass",
+      "mapPos": { "x": 48, "y": 14 },
+      "playable": true,
+      "requiresMissionId": "m7",
+      "objectiveType": "boss",
+      "objectiveLabel": "Ascend the High Pass and defeat The Iron Abbot",
+      "storyOneLiner": "Climb the snowy arch to the Iron Abbot's courtyard. Parry his purple strikes to shatter his iron stance and uncover the first contract.",
+      "spawn": { "x": 0, "z": -74, "yaw": 3.1416 },
+      "zoneCircle": { "x": 0, "z": -108, "radius": 46 },
+      "sections": [
+        {
+          "id": "m8_s1",
+          "title": "Section 1 · The Snow Arch",
+          "objectiveLabel": "Climb past the Abbot's sentries to the High Pass courtyard",
+          "checkpoint": { "x": 0, "z": -74, "yaw": 3.1416 },
+          "triggerRadius": 8
+        },
+        {
+          "id": "m8_s2",
+          "title": "Section 2 · The Iron Abbot",
+          "objectiveLabel": "Parry & counter The Iron Abbot's purple slams",
+          "checkpoint": { "x": 0, "z": -98, "yaw": 3.1416 },
+          "triggerRadius": 11
+        }
+      ],
+      "bossCinematic": {
+        "triggerX": 0,
+        "triggerZ": -98,
+        "triggerRadius": 7.5,
+        "lines": [
+          { "speaker": "THE IRON ABBOT", "text": "You carry a broken contract up a sacred mountain. My iron shell yields only to a clean parry." },
+          { "speaker": "THE IRON ABBOT", "text": "Show me whether Elder Doge taught you anything before he signed his name." }
+        ]
+      },
+      "enemies": [
+        { "id": "m8_g1", "name": "Pass Monk", "kind": "iron_monk", "tier": "veteran", "x": -7, "z": -86, "hp": 96, "sectionIndex": 0 },
+        { "id": "m8_g2", "name": "Pass Wolf", "kind": "jade_wolf", "tier": "veteran", "x": 7, "z": -88, "hp": 80, "sectionIndex": 0 },
+        { "id": "m8_boss", "name": "The Iron Abbot", "kind": "iron_abbot", "tier": "boss", "x": 0, "z": -116, "hp": 320, "sectionIndex": 1 }
+      ],
+      "bonusGoals": [
+        { "id": "m8_b1", "text": "Defeat The Iron Abbot in under 4 minutes", "kind": "time_under", "target": 240 },
+        { "id": "m8_b2", "text": "Take less than 60 damage", "kind": "damage_under", "target": 60 }
+      ],
+      "twist": {
+        "trigger": "boss_half_hp",
+        "speaker": "THE IRON ABBOT",
+        "event": "His iron pauldrons split open, dropping a jade scroll: the very first Rugo contract bears ELDER DOGE'S signature!"
+      },
+      "introLines": [
+        { "speaker": "NARRATOR", "text": "Snow drives across the High Pass arch. The Iron Abbot waits above the clouds." },
+        { "speaker": "NARRATOR", "text": "His iron guard absorbs light blows — use timed BLOCK/PARRY, FOCUS, or heavy guard-breaks to stagger him." }
+      ],
+      "outroLines": [
+        { "speaker": "NARRATOR", "text": "The Abbot kneels in the snow. On the first contract, one signature burns in red ink: ELDER DOGE. Popcat joins your fight!" }
+      ],
+      "rewards": {
+        "unlockCharacterId": "popcat",
+        "title": "Iron Breaker",
+        "summary": "Chapter 2 Complete · Unlocks Fighter: Popcat · Title: Iron Breaker"
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "chapter": 1,
+  "title": "The Arrival",
+  "storyCards": [
+    "Beyond the mist, there is a valley.",
+    "The Valley of Ten Thousand Beasts. For a hundred years it kept its peace.",
+    "Then the Paper Hands came: sellers of fear, sent by the Rug Lord.",
+    "The Elder remembers the carpet's weave. He knows who sent them.",
+    "A stranger arrives with nothing but a staff.",
+    "Your choices will decide the valley's fate."
+  ],
+  "nodes": {
+    "elder_intro": {
+      "id": "elder_intro",
+      "speaker": "Elder Doge",
+      "text": "You came to find a valley. The valley has been waiting to find you. Much patience... very little time.",
+      "choices": [
+        { "text": "I seek the Spring.", "goto": "elder_drills" },
+        { "text": "I came to learn from you.", "goto": "elder_drills" }
+      ]
+    },
+    "elder_drills": {
+      "id": "elder_drills",
+      "speaker": "Elder Doge",
+      "text": "Before the wind turns, show me your stance. Move along the stones, strike with your staff, and duck-slide beneath a high sweep.",
+      "onEnter": "start_drills",
+      "choices": [
+        { "text": "Begin the drills.", "goto": null }
+      ]
+    },
+    "elder_blessing": {
+      "id": "elder_blessing",
+      "speaker": "Elder Doge",
+      "text": "Good. Your footing holds. Take the Spring's blessing on your staff — hark! The valley bell. Paper Hands at the bridge!",
+      "onEnter": "grant_blessing_start_raid",
+      "choices": [
+        { "text": "I will drive them off.", "goto": null }
+      ]
+    },
+    "elder_carpet": {
+      "id": "elder_carpet",
+      "speaker": "Elder Doge",
+      "text": "A crimson scrap... stitched with gold thread. I know this weave. Speak with Cheems and Pepe at the path's edge — the village needs steady hands.",
+      "onEnter": "start_village_beat",
+      "choices": [
+        { "text": "Who wove this?", "goto": "elder_carpet_hint" },
+        { "text": "I will check on the villagers.", "goto": null }
+      ]
+    },
+    "elder_carpet_hint": {
+      "id": "elder_carpet_hint",
+      "speaker": "Elder Doge",
+      "text": "Not yet, young one. Help Cheems and Pepe first. Then I will tell you what the Spring remembers.",
+      "choices": [
+        { "text": "Understood.", "goto": null }
+      ]
+    },
+    "cheems_intro": {
+      "id": "cheems_intro",
+      "speaker": "Cheems",
+      "text": "B-bamburger... those paper-faced strangers ran through my bakery! Five sacks of bread, scattered up the Spring Path and onto the high ledge!",
+      "onEnter": "accept_bread_quest",
+      "choices": [
+        { "text": "I will find your bread sacks.", "goto": null },
+        { "text": "Stay close to the Shrine.", "goto": null }
+      ]
+    },
+    "cheems_done": {
+      "id": "cheems_done",
+      "speaker": "Cheems",
+      "text": "My bread! Every last sack! You are a trrrue friend to this valley, Ronin. Much gratitude.",
+      "choices": [
+        { "text": "Keep the ovens warm.", "goto": null }
+      ]
+    },
+    "pepe_intro": {
+      "id": "pepe_intro",
+      "speaker": "Pepe",
+      "text": "Heh. Look at that — a ronin with a stick. If you're feeling heroic, my last lantern tumbled near the bridge and climb ledge. Grab it before dark.",
+      "onEnter": "accept_lantern_quest",
+      "choices": [
+        { "text": "I will retrieve the lantern.", "goto": null },
+        { "text": "You seem calm for a raid.", "goto": "pepe_dry" }
+      ]
+    },
+    "pepe_dry": {
+      "id": "pepe_dry",
+      "speaker": "Pepe",
+      "text": "Panic ruins the tea leaves. Bring back that lantern and I'll light the night path for you.",
+      "choices": [
+        { "text": "Deal.", "goto": null }
+      ]
+    },
+    "pepe_done": {
+      "id": "pepe_done",
+      "speaker": "Pepe",
+      "text": "Still intact. Not bad, Shiba. The path ahead is lit — whenever you're ready for what comes next.",
+      "choices": [
+        { "text": "Thank you, Pepe.", "goto": null }
+      ]
+    }
+  }
+}

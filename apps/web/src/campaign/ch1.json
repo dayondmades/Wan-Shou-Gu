@@ -1,0 +1,362 @@
+{
+  "chapter": 1,
+  "name": "CHAPTER I: SOLD",
+  "subtitle": "Your wrist bears Rugo's red mark. Fight to buy yourself back.",
+  "missions": [
+    {
+      "id": "m1",
+      "code": "M1",
+      "chapter": 1,
+      "title": "THE BRAND",
+      "zone": "village",
+      "zoneLabel": "Village",
+      "mapPos": { "x": 50, "y": 52 },
+      "playable": true,
+      "requiresMissionId": null,
+      "objectiveType": "defend",
+      "objectiveLabel": "Save Cheems's bakery from the Paper Hands raid",
+      "storyOneLiner": "You wake at dawn with a red SOLD brand on your wrist as Rugo's raiders torch the village bakery.",
+      "spawn": { "x": 2, "z": 18, "yaw": 2.75 },
+      "zoneCircle": { "x": 4, "z": 6, "radius": 34 },
+      "enemies": [
+        { "id": "m1_e1", "name": "Paper Raider", "kind": "paper_slasher", "tier": "grunt", "x": 4, "z": 9, "hp": 58, "wave": 1 },
+        { "id": "m1_e2", "name": "Paper Raider", "kind": "paper_slasher", "tier": "grunt", "x": 10, "z": 12, "hp": 58, "wave": 1 },
+        { "id": "m1_e3", "name": "Paper Slinger", "kind": "paper_thrower", "tier": "grunt", "x": 7, "z": 4, "hp": 52, "wave": 1 },
+        { "id": "m1_e4", "name": "Ledger Enforcer", "kind": "paper_slasher", "tier": "veteran", "x": -3, "z": 10, "hp": 76, "wave": 2 },
+        { "id": "m1_e5", "name": "Paper Slinger", "kind": "paper_thrower", "tier": "grunt", "x": 11, "z": 3, "hp": 58, "wave": 2 }
+      ],
+      "bonusGoals": [
+        { "id": "m1_b1", "text": "Clear the raid in under 3 minutes", "kind": "time_under", "target": 180 },
+        { "id": "m1_b2", "text": "Take less than 40 damage", "kind": "damage_under", "target": 40 }
+      ],
+      "twist": {
+        "trigger": "half_enemies",
+        "speaker": "Ledger Enforcer",
+        "event": "Hold! That's the Wanderer from the Ledger — Rugo gave us your name before you even woke!"
+      },
+      "introLines": [
+        { "speaker": "NARRATOR", "text": "Dawn breaks over the Village. A fresh red stamp burns on your wrist: SOLD." },
+        { "speaker": "CHEEMS", "text": "The Paper Hands are burning my bakery with Rugo's crimson rug! Please — strike them down!" }
+      ],
+      "outroLines": [
+        { "speaker": "CHEEMS", "text": "You saved the ovens... but why did that raider already know your name? Check the Spring." }
+      ],
+      "fighterLines": {
+        "pepe": { "intro": "Rugo's ink dries fast, and the village burns faster. Stay in the shadows." },
+        "bonk": { "intro": "A red SOLD mark on my wrist? My spiked club answers in red too." },
+        "pengu": { "intro": "Fire on the cobbles, ink on the wrist. Cold steel ends both." },
+        "popcat": { "intro": "SOLD? Good luck collecting on someone they can't even catch." }
+      },
+      "rewards": {
+        "title": "Branded",
+        "summary": "Unlocks M2: Bad Debt · Title: Branded"
+      }
+    },
+    {
+      "id": "m2",
+      "code": "M2",
+      "chapter": 1,
+      "title": "BAD DEBT",
+      "zone": "spring",
+      "zoneLabel": "Spring Path",
+      "mapPos": { "x": 50, "y": 78 },
+      "playable": true,
+      "requiresMissionId": "m1",
+      "objectiveType": "collect",
+      "objectiveLabel": "Track 5 IOU Stones across the Spring valley",
+      "storyOneLiner": "A trembling collector scattered five jade IOU stones from the northern rocks to the southern spring meadow. Two ambush crews are hunting them.",
+      "spawn": { "x": 0, "z": 54, "yaw": 0 },
+      "zoneCircle": { "x": 0, "z": 96, "radius": 58 },
+      "sections": [
+        {
+          "id": "m2_s1",
+          "title": "North Spring Trail",
+          "objectiveLabel": "Search the rocky trail and shrine for IOU Stones",
+          "checkpoint": { "x": 0, "z": 54, "yaw": 0 },
+          "triggerRadius": 8
+        },
+        {
+          "id": "m2_s2",
+          "title": "Deep Spring Basin",
+          "objectiveLabel": "Recover the remaining stones across the south meadow",
+          "checkpoint": { "x": 0, "z": 96, "yaw": 0 },
+          "triggerRadius": 12
+        }
+      ],
+      "enemies": [
+        { "id": "m2_e1", "name": "Trail Collector", "kind": "paper_slasher", "tier": "grunt", "x": -18, "z": 66, "hp": 65, "wave": 1 },
+        { "id": "m2_e2", "name": "Shrine Slinger", "kind": "paper_thrower", "tier": "grunt", "x": 18, "z": 76, "hp": 60, "wave": 1 },
+        { "id": "m2_e3", "name": "Ambush Raider", "kind": "paper_slasher", "tier": "veteran", "x": -16, "z": 96, "hp": 80, "wave": 2 },
+        { "id": "m2_e4", "name": "Ambush Slinger", "kind": "paper_thrower", "tier": "grunt", "x": 16, "z": 98, "hp": 64, "wave": 2 },
+        { "id": "m2_e5", "name": "Spring Enforcer", "kind": "paper_slasher", "tier": "veteran", "x": -10, "z": 126, "hp": 90, "wave": 3 },
+        { "id": "m2_e6", "name": "Meadow Enforcer", "kind": "paper_thrower", "tier": "veteran", "x": 12, "z": 128, "hp": 74, "wave": 3 }
+      ],
+      "collectibles": [
+        { "id": "iou_1", "label": "Baker's IOU", "secretLine": "Stone 1/5: 'Three sacks of flour, mortgaged to Rugo at triple interest.'", "x": -24, "z": 64 },
+        { "id": "iou_2", "label": "Ferryman's IOU", "secretLine": "Stone 2/5: 'My boat and my oars, signed in wet ink.'", "x": 23, "z": 74 },
+        { "id": "iou_3", "label": "Lanternmaker's IOU", "secretLine": "Stone 3/5: 'Oil for the winter shrines — unpaid.'", "x": -28, "z": 102 },
+        { "id": "iou_4", "label": "Herbalist's IOU", "secretLine": "Stone 4/5: 'Spring water rights, leased for a hundred years.'", "x": 26, "z": 114 },
+        { "id": "iou_5", "label": "Elder's Witness Seal", "secretLine": "Stone 5/5: 'The bottom seal is smudged... it matches Elder Doge's brush.'", "x": 0, "z": 134 }
+      ],
+      "bonusGoals": [
+        { "id": "m2_b1", "text": "Recover all 5 stones in under 4 minutes", "kind": "time_under", "target": 240 },
+        { "id": "m2_b2", "text": "Defeat at least 4 debt collectors", "kind": "defeat_count", "target": 4 }
+      ],
+      "twist": {
+        "trigger": "collect_3",
+        "speaker": "MR. SOGGY",
+        "event": "Every stone has a villager's thumbprint — and Rugo's seal on the back. His ambush crew just closed in!"
+      },
+      "choice": {
+        "trigger": "on_complete",
+        "speaker": "MR. SOGGY",
+        "text": "All five IOU stones. Give them back to the villagers for nothing, or sell them to me — I pay in clean gold.",
+        "options": [
+          {
+            "id": "return_stones",
+            "label": "Return them to the villagers",
+            "subtext": "Trust +1 · Break Rugo's hold on the Spring",
+            "setFlag": "trust",
+            "delta": 1,
+            "outroOverride": "MR. SOGGY: 'Noble. Foolish, too. Don't look surprised when I tell Rugo which path you took to the Bamboo Grove.'"
+          },
+          {
+            "id": "sell_soggy",
+            "label": "Sell the stones to Mr. Soggy",
+            "subtext": "Greed +1 · Pocket the gold, leave the debt",
+            "setFlag": "greed",
+            "delta": 1,
+            "outroOverride": "MR. SOGGY: 'Pleasure doing business! Oh — I also sold your location to Rugo's scouts for twice this. Nothing personal!'"
+          }
+        ]
+      },
+      "introLines": [
+        { "speaker": "MR. SOGGY", "text": "A Paper Hands collector fled south and dropped five jade IOU stones across the entire Spring valley." },
+        { "speaker": "MR. SOGGY", "text": "Watch for ambushes along the rocks and meadow. Grab all five and we'll settle the price." }
+      ],
+      "outroLines": [
+        { "speaker": "MR. SOGGY", "text": "Nothing personal, Wanderer. In this valley, even loyalty has a bid-ask spread." }
+      ],
+      "fighterLines": {
+        "pepe": { "intro": "I know Soggy's game. Watch his hands, never his smile." },
+        "bonk": { "intro": "Five stones, two ambushes. More heads to bonk." },
+        "pengu": { "intro": "Debt weighs heavy on this valley. Let us lift it." },
+        "popcat": { "intro": "Five shiny jade stones? Fast paws take them all." }
+      },
+      "rewards": {
+        "title": "Debt Collector",
+        "summary": "Unlocks M3: The Quiet Grove · Title: Debt Collector"
+      }
+    },
+    {
+      "id": "m3",
+      "code": "M3",
+      "chapter": 1,
+      "title": "THE QUIET GROVE",
+      "zone": "bamboo",
+      "zoneLabel": "Bamboo Grove",
+      "mapPos": { "x": 24, "y": 66 },
+      "playable": true,
+      "requiresMissionId": "m2",
+      "objectiveType": "stealth",
+      "objectiveLabel": "Journey 350 m through the misty grove to Pepe's Temple",
+      "storyOneLiner": "Cross the Mist Path, pass the Broken Bridge, survive the Crane Roost, and climb the Stone Steps to find Pepe.",
+      "spawn": { "x": -34, "z": 124, "yaw": -2.35 },
+      "zoneCircle": { "x": -82, "z": 36, "radius": 135 },
+      "sections": [
+        {
+          "id": "m3_s1",
+          "title": "Section 1 · The Mist Path",
+          "objectiveLabel": "Slip past 2 Night Crane patrols in the fog (Duck to crouch)",
+          "checkpoint": { "x": -34, "z": 124, "yaw": -2.35 },
+          "triggerRadius": 10
+        },
+        {
+          "id": "m3_s2",
+          "title": "Section 2 · The Broken Bridge",
+          "objectiveLabel": "Cross the Paper Hands bridge OR sneak through the stream below",
+          "checkpoint": { "x": -82, "z": 86, "yaw": 3.0 },
+          "triggerRadius": 14
+        },
+        {
+          "id": "m3_s3",
+          "title": "Section 3 · The Crane Roost",
+          "objectiveLabel": "Survive the 5 Night Cranes (hide in tall bamboo to break aggro)",
+          "checkpoint": { "x": -96, "z": 38, "yaw": 3.14 },
+          "triggerRadius": 14,
+          "requiresClearEnemies": true
+        },
+        {
+          "id": "m3_s4",
+          "title": "Section 4 · The Stone Steps",
+          "objectiveLabel": "Ascend the lantern steps to Pepe's Sacred Bamboo Temple",
+          "checkpoint": { "x": -102, "z": -10, "yaw": -2.85 },
+          "triggerRadius": 14
+        }
+      ],
+      "tallBambooZones": [
+        { "id": "bam_hide_1", "x": -88, "z": 24, "radius": 5.2 },
+        { "id": "bam_hide_2", "x": -110, "z": 18, "radius": 5.2 },
+        { "id": "bam_hide_3", "x": -96, "z": 6, "radius": 5.2 }
+      ],
+      "hiddenLoreStone": {
+        "id": "m3_lore_1",
+        "label": "Torn Inner-Circle Contract",
+        "text": "Hidden Lore: 'Pepe's seal is crossed out in crimson ink — debt transferred to Pengu's cousin.'",
+        "x": -90,
+        "z": -28
+      },
+      "pepeShrine": {
+        "x": -114,
+        "z": -52,
+        "yaw": 0.45,
+        "lines": [
+          { "speaker": "PEPE", "text": "Quiet. Listen to the bell. You made it through the roost." },
+          { "speaker": "PEPE", "text": "I used to sit inside Rugo's inner circle. The Night Cranes aren't hunting you — they're hunting me." },
+          { "speaker": "PEPE", "text": "Pengu's cousin is still locked in Rugo's vault. Take Pengu with you — and I will walk beside your blade." }
+        ]
+      },
+      "shrineTarget": { "x": -114, "z": -52, "label": "Pepe's Temple" },
+      "enemies": [
+        { "id": "m3_s1_c1", "name": "Mist Crane", "kind": "night_crane", "tier": "veteran", "x": -62, "z": 106, "hp": 78, "sectionIndex": 0, "patrolRadius": 5.0 },
+        { "id": "m3_s1_c2", "name": "Mist Crane", "kind": "night_crane", "tier": "veteran", "x": -74, "z": 96, "hp": 78, "sectionIndex": 0, "patrolRadius": 5.0 },
+
+        { "id": "m3_s2_p1", "name": "Bridge Guard", "kind": "paper_slasher", "tier": "grunt", "x": -86, "z": 70, "hp": 65, "sectionIndex": 1, "patrolRadius": 3.0 },
+        { "id": "m3_s2_p2", "name": "Bridge Slinger", "kind": "paper_thrower", "tier": "grunt", "x": -90, "z": 62, "hp": 58, "sectionIndex": 1, "patrolRadius": 3.0 },
+        { "id": "m3_s2_p3", "name": "Bridge Captain", "kind": "paper_slasher", "tier": "veteran", "x": -92, "z": 55, "hp": 80, "sectionIndex": 1, "patrolRadius": 3.0 },
+
+        { "id": "m3_s3_c1", "name": "Roost Crane", "kind": "night_crane", "tier": "veteran", "x": -92, "z": 26, "hp": 76, "sectionIndex": 2, "patrolRadius": 6.0 },
+        { "id": "m3_s3_c2", "name": "Roost Crane", "kind": "night_crane", "tier": "veteran", "x": -104, "z": 22, "hp": 76, "sectionIndex": 2, "patrolRadius": 6.0 },
+        { "id": "m3_s3_c3", "name": "Shadow Crane", "kind": "night_crane", "tier": "elite", "x": -98, "z": 14, "hp": 88, "sectionIndex": 2, "patrolRadius": 6.0, "rooftop": true },
+        { "id": "m3_s3_c4", "name": "Shadow Crane", "kind": "night_crane", "tier": "veteran", "x": -108, "z": 10, "hp": 76, "sectionIndex": 2, "patrolRadius": 6.0, "rooftop": true },
+        { "id": "m3_s3_c5", "name": "Roost Stalker", "kind": "night_crane", "tier": "elite", "x": -96, "z": 2, "hp": 88, "sectionIndex": 2, "patrolRadius": 6.0 }
+      ],
+      "bonusGoals": [
+        { "id": "m3_b1", "text": "No Grove Alert (fewer than 3 cranes alerted at once)", "kind": "stealth_clean", "target": 1 },
+        { "id": "m3_b2", "text": "Finish in under 5 min with low/no damage", "kind": "time_under", "target": 300 }
+      ],
+      "twist": {
+        "trigger": "shrine_near",
+        "speaker": "PEPE",
+        "event": "Quiet. I used to sit inside Rugo's inner circle. The Night Cranes aren't hunting you — they're hunting me."
+      },
+      "introLines": [
+        { "speaker": "NARRATOR", "text": "Deep mist blankets the Bamboo Grove. Pepe's sacred temple lies 350 meters northwest beyond the Crane Roost." },
+        { "speaker": "NARRATOR", "text": "Watch the crane vision cones on your radar. Alert is local — slip out of sight for 20 s or hide in tall bamboo to cool it." }
+      ],
+      "outroLines": [
+        { "speaker": "PEPE", "text": "Pengu joins your roster now. Rest a breath — Lady Mint waits on The Bridge." }
+      ],
+      "fighterLines": {
+        "pepe": {
+          "intro": "My own old trail through the bamboo. The Night Cranes won't hear me coming.",
+          "shrineTwinLine": "Brother, you look like me. Same hood, same scar — Rugo's ledger really does repeat itself."
+        },
+        "bonk": { "intro": "Stealth? Fine. Until one of these birds gets within swinging range." },
+        "pengu": { "intro": "The mist feels like home. Quiet steps, steady breath." },
+        "popcat": { "intro": "Night Cranes versus a tabby in the dark? Easy." }
+      },
+      "rewards": {
+        "unlockCharacterId": "pengu",
+        "summary": "Unlocks Fighter: Pengu · Pepe Ally Joined · Unlocks M4: Lady Mint"
+      }
+    },
+    {
+      "id": "m4",
+      "code": "M4",
+      "chapter": 1,
+      "title": "LADY MINT",
+      "zone": "bridge",
+      "zoneLabel": "The Bridge",
+      "mapPos": { "x": 70, "y": 48 },
+      "playable": true,
+      "requiresMissionId": "m3",
+      "objectiveType": "boss",
+      "objectiveLabel": "Fight down the Bridge approach and duel Lady Mint",
+      "storyOneLiner": "Cross the coin-strewn approach past her sentries to face Rugo's golden-masked enforcer on The Bridge.",
+      "spawn": { "x": 14, "z": -6, "yaw": 1.5708 },
+      "zoneCircle": { "x": 38, "z": -6, "radius": 38 },
+      "sections": [
+        {
+          "id": "m4_s1",
+          "title": "Section 1 · The Coin Approach",
+          "objectiveLabel": "Break through Lady Mint's bridge sentries",
+          "checkpoint": { "x": 14, "z": -6, "yaw": 1.5708 },
+          "triggerRadius": 8
+        },
+        {
+          "id": "m4_s2",
+          "title": "Section 2 · The Coin Dance",
+          "objectiveLabel": "Defeat Lady Mint on The Bridge",
+          "checkpoint": { "x": 35, "z": -6, "yaw": 1.5708 },
+          "triggerRadius": 10
+        }
+      ],
+      "bossCinematic": {
+        "triggerX": 35,
+        "triggerZ": -6,
+        "triggerRadius": 6.5,
+        "lines": [
+          { "speaker": "LADY MINT", "text": "You walked all this way with Rugo's mark still wet on your wrist." },
+          { "speaker": "LADY MINT", "text": "Let us see what your contract is worth. Mind the edge of my fan." }
+        ]
+      },
+      "enemies": [
+        { "id": "m4_g1", "name": "Bridge Sentry", "kind": "paper_slasher", "tier": "veteran", "x": 24, "z": -8, "hp": 72, "sectionIndex": 0 },
+        { "id": "m4_g2", "name": "Bridge Slinger", "kind": "paper_thrower", "tier": "grunt", "x": 27, "z": -4, "hp": 60, "sectionIndex": 0 },
+        { "id": "m4_boss", "name": "Lady Mint", "kind": "lady_mint", "tier": "boss", "x": 51, "z": -6, "hp": 260, "sectionIndex": 1 }
+      ],
+      "bonusGoals": [
+        { "id": "m4_b1", "text": "Refuse her buyout and defeat her", "kind": "no_buyout", "target": 1 },
+        { "id": "m4_b2", "text": "Take less than 50 damage", "kind": "damage_under", "target": 50 }
+      ],
+      "twist": {
+        "trigger": "boss_half_hp",
+        "speaker": "LADY MINT",
+        "event": "You fight well for damaged goods. Drop your weapon and I will clear your debt today."
+      },
+      "choice": {
+        "trigger": "boss_half_hp",
+        "speaker": "LADY MINT",
+        "text": "Take Rugo's buyout right now, or finish the Coin Dance?",
+        "options": [
+          {
+            "id": "refuse_buyout",
+            "label": "Refuse — finish the duel",
+            "subtext": "Honor +1 · Full Phase 2 Boss Fight",
+            "setFlag": "honor",
+            "delta": 1
+          },
+          {
+            "id": "accept_buyout",
+            "label": "Accept the buyout",
+            "subtext": "Greed +1 · Fight ends early",
+            "setFlag": "greed",
+            "delta": 1,
+            "outroOverride": "LADY MINT: 'Smart choice. Keep your coins — and remember who owns your blade. Her mask cracks slightly, flashing a red SOLD brand.'"
+          }
+        ]
+      },
+      "introLines": [
+        { "speaker": "NARRATOR", "text": "Golden coins litter the road to The Bridge. Lady Mint's sentries hold the western gate." },
+        { "speaker": "NARRATOR", "text": "Watch her fan telegraphs: RED = Duck · YELLOW = Jump · PURPLE = Focus/Parry." }
+      ],
+      "outroLines": [
+        { "speaker": "NARRATOR", "text": "Lady Mint's golden mask cracks in two. Beneath her collar glows the same red mark: SOLD." }
+      ],
+      "fighterLines": {
+        "pepe": { "intro": "Mint used to train beside us. Watch the gold rim of her fan." },
+        "bonk": { "intro": "A coin fan against a spiked club? Let's see which cracks first." },
+        "pengu": { "intro": "My cousin is still in Rugo's vault. Mint answers for that today." },
+        "popcat": {
+          "intro": "A coin-edged fan? Wait till my screech shatters that shiny gold mask!",
+          "outro": "POPCAT: *POP!* Told you that mask couldn't handle a real screech."
+        }
+      },
+      "rewards": {
+        "title": "Coin Breaker",
+        "summary": "Chapter 1 Complete · Title: Coin Breaker"
+      }
+    }
+  ]
+}

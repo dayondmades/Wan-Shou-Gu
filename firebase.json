@@ -1,0 +1,37 @@
+{
+  "hosting": {
+    "public": "apps/web/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "art/key_art_dark_*",
+      "art/key_art_bright_*",
+      "cutscenes/**",
+      "audio/music/*.mp3",
+      "audio/ambience/*.mp3",
+      "audio/sfx/footstep_stone.mp3",
+      "audio/sfx/footstep_wood.mp3"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(glb|png|jpg|jpeg|webp|ogg|mp3|m4a)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      }
+    ]
+  }
+}
